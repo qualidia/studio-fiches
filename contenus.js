@@ -1,5 +1,457 @@
 window.CONTENUS=[
  {
+  "id": "emotions-personnage",
+  "s": 10,
+  "t": "Ce que ressent le personnage",
+  "n": {
+   "PS": {
+    "d": 15,
+    "o": 1,
+    "org": "Coin regroupement, 8 élèves",
+    "ph": [
+     [
+      "Lire l’album en montrant le visage du personnage.",
+      "Regarde son visage. Comment va-t-il ?"
+     ],
+     [
+      "Relire une page et mimer ensemble l’émotion.",
+      "Montre-moi un visage content."
+     ],
+     [
+      "Nommer l’émotion et dire ce qui l’a provoquée.",
+      "Pourquoi est-il triste ?"
+     ],
+     [
+      "Distribuer la fiche. Raconter une toute petite histoire pour chaque ligne.",
+      "Écoute, puis entoure le visage content."
+     ]
+    ],
+    "M": [
+     "Un album sur le coucher ou le bain",
+     "Une marotte",
+     "Des cartes de visages"
+    ],
+    "V": [
+     "content, triste",
+     "en colère",
+     "il a peur"
+    ],
+    "A": [
+     "Montrer seulement deux cartes de visages",
+     "Mimer avec l’enfant devant un miroir"
+    ],
+    "L": [
+     "Jouer la scène avec la marotte",
+     "Chercher le même visage dans un autre album"
+    ],
+    "K": [
+     "Reconnait le visage content",
+     "Mime une émotion",
+     "Dit un mot pour la nommer"
+    ],
+    "E": "entoure joie,triste,colere;joie,colere,peur;joie,peur,triste",
+    "I": "Entoure le visage content."
+   },
+   "MS": {
+    "d": 20,
+    "o": 1,
+    "org": "Atelier dirigé, 6 élèves",
+    "ph": [
+     [
+      "Lire l’album et s’arrêter à chaque rencontre.",
+      "Que ressent le personnage maintenant ?"
+     ],
+     [
+      "Choisir la carte qui correspond à chaque moment.",
+      "Pose le visage qui va avec cette page."
+     ],
+     [
+      "Justifier son choix avec le texte ou l’image.",
+      "Comment le sais-tu ?"
+     ],
+     [
+      "Distribuer la fiche. Lire chaque situation à voix haute.",
+      "Dessine le visage du personnage."
+     ]
+    ],
+    "M": [
+     "Un album à rencontres successives",
+     "Des cartes de visages",
+     "Une boite à histoires"
+    ],
+    "V": [
+     "joyeux, fâché",
+     "effrayé",
+     "parce que"
+    ],
+    "A": [
+     "Garder deux émotions très différentes",
+     "Rejouer la scène avec les figurines"
+    ],
+    "L": [
+     "Raconter un moment où l’on a ressenti la même chose",
+     "Changer la fin de l’histoire"
+    ],
+    "K": [
+     "Associe une émotion à un moment",
+     "Utilise un mot précis",
+     "Justifie avec « parce que »"
+    ],
+    "E": "dessine 4 Il a perdu son doudou.|On lui offre un cadeau.|Il entend un grand bruit.|On casse sa tour.",
+    "I": "Dessine le visage du personnage."
+   },
+   "GS": {
+    "d": 30,
+    "o": 2,
+    "org": "Atelier dirigé, 6 à 8 élèves",
+    "ph": [
+     [
+      "Lire l’album sans montrer les images.",
+      "Imagine ce que le personnage ressent."
+     ],
+     [
+      "Comparer ce qu’il dit et ce qu’il pense.",
+      "Dit-il vraiment ce qu’il a dans la tête ?"
+     ],
+     [
+      "Écrire ses pensées dans des bulles, en dictée à l’adulte.",
+      "Que pourrait-il penser à ce moment ?"
+     ],
+     [
+      "Distribuer la fiche. Écrire sous la dictée de chaque élève.",
+      "Dessine le personnage, puis dis-moi ce qu’il pense."
+     ]
+    ],
+    "M": [
+     "Un album où le personnage cache ce qu’il ressent",
+     "Des bulles en papier",
+     "Une affiche"
+    ],
+    "V": [
+     "inquiet, soulagé",
+     "déçu, fier",
+     "il pense que"
+    ],
+    "A": [
+     "Revenir à une seule page de l’album",
+     "Proposer deux émotions au choix"
+    ],
+    "L": [
+     "Comparer deux personnages",
+     "Raconter l’histoire à la place d’un autre personnage"
+    ],
+    "K": [
+     "Explique une émotion",
+     "Distingue ce qui est dit et ce qui est pensé",
+     "S’appuie sur l’histoire"
+    ],
+    "E": "dessine 1 Le personnage pense que…",
+    "I": "Dessine le personnage et dicte ce qu’il pense."
+   }
+  },
+  "etat": "ok"
+ },
+ {
+  "id": "galette",
+  "s": 29,
+  "t": "La galette à partager",
+  "n": {
+   "PS": {
+    "d": 15,
+    "o": 0,
+    "org": "Atelier dirigé, 5 élèves",
+    "ph": [
+     [
+      "Décorer la galette avec deux {p}, puis la cacher.",
+      "Combien y a-t-il de {p} sous le torchon ?"
+     ],
+     [
+      "Ajouter encore un décor sans montrer le total.",
+      "Dis combien il y en a maintenant."
+     ],
+     [
+      "Soulever le torchon et compter ensemble.",
+      "Combien y en a-t-il en tout ?"
+     ],
+     [
+      "Distribuer la fiche. Raconter chaque ligne avec la galette.",
+      "Colle autant de gommettes qu’il y en a en tout."
+     ]
+    ],
+    "M": [
+     "Une galette en carton",
+     "Des {p} découpés",
+     "Un torchon"
+    ],
+    "V": [
+     "en tout",
+     "encore",
+     "il y a"
+    ],
+    "A": [
+     "Laisser la galette découverte",
+     "Montrer les quantités avec les doigts"
+    ],
+    "L": [
+     "Aller jusqu’à quatre",
+     "Retirer un décor et chercher ce qu’il reste"
+    ],
+    "K": [
+     "Comprend ce qui a été ajouté",
+     "Trouve le tout",
+     "Vérifie en comptant"
+    ],
+    "E": "probleme 2+1,1+1,1+2"
+   },
+   "MS": {
+    "d": 20,
+    "o": 3,
+    "org": "Atelier dirigé, 6 élèves",
+    "ph": [
+     [
+      "Montrer les six parts de galette et deux assiettes.",
+      "Tout le monde doit en avoir autant."
+     ],
+     [
+      "Partager avec les jetons, à deux.",
+      "Trouve une façon de faire."
+     ],
+     [
+      "Comparer les façons de distribuer.",
+      "As-tu donné un par un ou deux par deux ?"
+     ],
+     [
+      "Distribuer la fiche. Garder les jetons pour essayer.",
+      "Dessine autant dans chaque assiette."
+     ]
+    ],
+    "M": [
+     "Des assiettes en carton",
+     "Des jetons",
+     "Une galette en carton découpée en six parts"
+    ],
+    "V": [
+     "partager",
+     "autant",
+     "une part chacun"
+    ],
+    "A": [
+     "Partager quatre jetons entre deux assiettes",
+     "Distribuer un par un avec l’adulte"
+    ],
+    "L": [
+     "Partager six jetons entre trois assiettes",
+     "Prévoir la part avant de distribuer"
+    ],
+    "K": [
+     "Distribue tout",
+     "Fait des parts égales",
+     "Vérifie en comparant les assiettes"
+    ],
+    "E": "partage 4/2,6/2"
+   },
+   "GS": {
+    "d": 30,
+    "o": 5,
+    "org": "Atelier dirigé, 6 à 8 élèves",
+    "ph": [
+     [
+      "Raconter l’histoire : huit parts de galette pour quatre amis.",
+      "Combien de parts pour chacun ?"
+     ],
+     [
+      "Chercher à deux, avec un dessin ou des jetons.",
+      "Montre sur l’ardoise comment tu as fait."
+     ],
+     [
+      "Essayer avec sept parts pour trois amis.",
+      "Que fait-on de celle qui reste ?"
+     ],
+     [
+      "Distribuer la fiche. Lire chaque partage à voix haute.",
+      "Dessine les parts, puis écris ce qu’il reste."
+     ]
+    ],
+    "M": [
+     "Des assiettes en carton",
+     "Des jetons",
+     "Des ardoises"
+    ],
+    "V": [
+     "partager",
+     "la part de chacun",
+     "il reste"
+    ],
+    "A": [
+     "Partager sans reste",
+     "Garder les jetons et les assiettes"
+    ],
+    "L": [
+     "Annoncer la part avant de vérifier",
+     "Inventer un partage pour un camarade"
+    ],
+    "K": [
+     "Fait des parts égales",
+     "Trouve ce qu’il reste",
+     "Explique sa procédure"
+    ],
+    "E": "partage 8/4,7/3"
+   }
+  },
+  "th": "gouter",
+  "etat": "ok"
+ },
+ {
+  "id": "traces-neige",
+  "s": 39,
+  "t": "Les traces dans la neige",
+  "n": {
+   "PS": {
+    "d": 15,
+    "o": 0,
+    "org": "Atelier dirigé, 5 élèves",
+    "ph": [
+     [
+      "Marcher avec une figurine dans la farine.",
+      "Regarde ce qu’elle laisse derrière elle."
+     ],
+     [
+      "Essayer avec une autre figurine.",
+      "Est-ce la même trace ?"
+     ],
+     [
+      "Nommer l’animal et regarder ses pattes.",
+      "Combien de pattes a-t-il ?"
+     ],
+     [
+      "Distribuer la fiche. Nommer les animaux et suivre une trace du doigt.",
+      "Relie chaque animal à sa trace."
+     ]
+    ],
+    "M": [
+     "Un bac de farine ou de sable fin",
+     "Des figurines d’animaux",
+     "Des photos de pattes"
+    ],
+    "V": [
+     "une patte",
+     "une trace",
+     "un sabot"
+    ],
+    "A": [
+     "Comparer deux animaux seulement",
+     "Garder la figurine en main"
+    ],
+    "L": [
+     "Faire la trace de sa main ou de sa botte",
+     "Chercher des traces dans la cour"
+    ],
+    "K": [
+     "Nomme l’animal",
+     "Montre ses pattes",
+     "Associe une trace à un animal"
+    ],
+    "E": "relie canard-trace_canard,chat-trace_chat,cheval-trace_cheval"
+   },
+   "MS": {
+    "d": 20,
+    "o": 2,
+    "org": "Atelier dirigé, 6 élèves",
+    "ph": [
+     [
+      "Observer une suite de traces sans donner la réponse.",
+      "Qui est passé par là ?"
+     ],
+     [
+      "Faire avancer les figurines dans le sable.",
+      "Il marche ou il saute ?"
+     ],
+     [
+      "Relier les traces à la façon de se déplacer.",
+      "Le lapin saute : ses traces vont par groupes."
+     ],
+     [
+      "Distribuer la fiche. Rappeler comment chaque animal se déplace.",
+      "Relie chaque animal à sa trace."
+     ]
+    ],
+    "M": [
+     "Des photos de traces",
+     "Un bac de sable fin",
+     "Des figurines d’animaux"
+    ],
+    "V": [
+     "marcher, sauter",
+     "voler",
+     "une empreinte"
+    ],
+    "A": [
+     "Mimer le déplacement avant de chercher",
+     "Donner la moitié des réponses"
+    ],
+    "L": [
+     "Inventer une piste pour un camarade",
+     "Observer les oiseaux de la cour"
+    ],
+    "K": [
+     "Nomme le déplacement",
+     "Compare deux traces",
+     "Associe une trace à un animal"
+    ],
+    "E": "relie lapin-trace_lapin,oiseau-trace_oiseau,chat-trace_chat,cheval-trace_cheval"
+   },
+   "GS": {
+    "d": 30,
+    "o": 0,
+    "org": "Atelier dirigé, 6 à 8 élèves",
+    "ph": [
+     [
+      "Observer des photos de traces à la loupe.",
+      "Compte les doigts. Vois-tu des griffes ?"
+     ],
+     [
+      "Faire des empreintes dans la pâte à modeler.",
+      "Fabrique la trace d’un oiseau."
+     ],
+     [
+      "Classer les traces et expliquer son tri.",
+      "Pourquoi les as-tu mises ensemble ?"
+     ],
+     [
+      "Distribuer la fiche. Laisser le documentaire à disposition.",
+      "Relie chacun à sa trace."
+     ]
+    ],
+    "M": [
+     "Un documentaire sur les traces",
+     "Des loupes",
+     "De la pâte à modeler"
+    ],
+    "V": [
+     "une griffe, un coussinet",
+     "un sabot",
+     "une patte palmée"
+    ],
+    "A": [
+     "Retirer deux animaux",
+     "Agrandir les photos de traces"
+    ],
+    "L": [
+     "Dessiner un carnet de traces",
+     "Légender une trace en dictée à l’adulte"
+    ],
+    "K": [
+     "Décrit une patte",
+     "Utilise un mot précis",
+     "Justifie son choix"
+    ],
+    "E": "relie canard-trace_canard,lapin-trace_lapin,oiseau-trace_oiseau,renard-trace_chat,chaussure-trace_botte",
+    "I": "Relie chacun à sa trace."
+   }
+  },
+  "etat": "ok"
+ },
+ {
   "id": "lettres-toucher",
   "s": 7,
   "t": "Les lettres à toucher",
