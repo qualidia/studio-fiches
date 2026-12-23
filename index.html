@@ -229,10 +229,47 @@ select{font:inherit;color:inherit;width:100%;padding:10px 12px;border-radius:14p
 #relire{background:#ffe3a6!important}
 .avis{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.avis .act{display:flex;gap:8px}.avis button{background:#fff;border-radius:99px;padding:8px 18px}.avis .ouvre{background:var(--action);color:#fff}
 .nu>span[style*=transform]{display:block;line-height:0}
+
+/* guide */
+#guide{color:var(--action);font-weight:800;display:flex;align-items:center;gap:8px}
+#guide svg{width:20px;height:20px}
+.halo,.voile{position:fixed;z-index:50;pointer-events:none}
+.halo{border-radius:22px;outline:4px solid #ffe3a6;box-shadow:0 0 0 200vmax rgba(38,54,74,.5)}
+.voile{inset:0;background:rgba(38,54,74,.5)}
+.halo[hidden],.voile[hidden],.bulle[hidden]{display:none}
+.bulle{position:fixed;z-index:51;width:min(380px,calc(100vw - 24px));background:#fff;border-radius:24px;padding:18px 20px;box-shadow:0 14px 40px rgba(38,54,74,.3)}
+.bulle p{margin:0}
+.bulle .fil{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--doux)}
+.bulle .fil span{flex:none}
+.bulle #bulle-t{font-size:18px;line-height:1.45;margin:12px 0 16px}
+.jauge{height:6px;border-radius:9px;background:var(--fond);margin-top:8px;overflow:hidden}
+.jauge i{display:block;height:100%;border-radius:9px;background:var(--action)}
+.bulle .act,.sommaire .act{display:flex;gap:8px;align-items:center}
+.bulle .act span{flex:1}
+.bulle .act button,.sommaire .act button{background:var(--fond);border-radius:99px;padding:9px 16px}
+.bulle .act button:hover,.sommaire .act button:hover{background:#dfeaef}
+.bulle .act .fort,.sommaire .act .fort{background:var(--action);color:#fff}
+.bulle .act .fort:hover,.sommaire .act .fort:hover{background:var(--action2)}
+.sommaire{border:0;border-radius:30px;padding:28px 30px;width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;color:var(--encre);background:#fff;margin:auto}
+.sommaire::backdrop{background:rgba(38,54,74,.5)}
+.sommaire h2{font-size:30px;margin:0 0 6px}
+.sommaire>p{margin:0 0 16px;color:var(--doux)}
+.sommaire ol{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:6px}
+.sommaire li button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border-radius:18px;padding:9px 12px}
+.sommaire li button:hover{background:var(--fond)}
+.sommaire li button>span:nth-child(2){flex:1}
+.sommaire li b{display:block;font:600 19px Titre}
+.sommaire li small{color:var(--doux);font-size:14.5px}
+.sommaire .num{width:42px;height:42px;border-radius:14px;background:#ffe3a6;display:flex;align-items:center;justify-content:center;font:600 20px Titre;flex:none}
+.sommaire .num.fait{background:#cdebd0;color:#22593a}
+.sommaire .num svg{width:24px}
+.sommaire .act{justify-content:flex-end}
+@media(max-width:640px){header.haut nav{flex-wrap:wrap}header.haut nav button{padding:8px 13px}.sommaire{padding:22px 16px}.sommaire .nb-e{display:none}}
+@media print{.halo,.voile,.bulle,.sommaire{display:none!important}}
 </style>
 </head>
 <body>
-<header class="haut"><button class="logo" data-va="#/"><svg viewBox="0 0 100 100"><rect x="22" y="8" width="62" height="78" rx="13" fill="#fbd0e0" transform="rotate(8 53 47)"/><rect x="16" y="12" width="62" height="78" rx="13" fill="#1d6a72"/><circle cx="36" cy="38" r="8" fill="#ffe3a6"/><circle cx="58" cy="38" r="8" fill="#fbd0e0"/><path d="M32 62q15 15 30 0" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></svg>Studio de fiches</button><nav><button id="relire" data-va="#/a-relire" hidden></button><button data-va="#/mes-seances">Mes séances</button></nav></header>
+<header class="haut"><button class="logo" data-va="#/"><svg viewBox="0 0 100 100"><rect x="22" y="8" width="62" height="78" rx="13" fill="#fbd0e0" transform="rotate(8 53 47)"/><rect x="16" y="12" width="62" height="78" rx="13" fill="#1d6a72"/><circle cx="36" cy="38" r="8" fill="#ffe3a6"/><circle cx="58" cy="38" r="8" fill="#fbd0e0"/><path d="M32 62q15 15 30 0" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></svg>Studio de fiches</button><nav><button id="relire" data-va="#/a-relire" hidden></button><button data-va="#/mes-seances">Mes séances</button><button id="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M9 9.500a3 3 0 1 1 4.500 2.600c-1 .6-1.500 1.100-1.500 2.200M12 17.300v.1" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/></svg>Guide-moi</button></nav></header>
 <main id="vue"></main>
 <div id="impr"></div>
 <script src="contenus.js"></script>
@@ -432,9 +469,10 @@ function feuille(f,s,ed){const m=modele(s),t=T[s.t],sec=SEC[m.sec],d=domSec(m.se
 const CLE='studio-fiches-1';let stock=true,LISTE=[];
 const sain=o=>{if(!o||typeof o!='object')return null;const a=o.a=='trame'?'trame':act(o.a)?.id,n=NIV.includes(o.n)?o.n:null;if(!a||!n)return null;if(a=='trame'){if(!SEC[o.s]||!objs(+o.s,n)[o.o])return null}else if(!act(a).n[n])return null;const m={};for(const k in o.m||{})if(typeof o.m[k]=='string')m[k]=o.m[k].slice(0,2000);return{id:String(o.id||'').replace(/[^\w-]/g,'')||neuf(),a,n,t:T[o.t]?o.t:'hiver',b:!!o.b,v:+o.v||0,g:G[o.g]?o.g:'',s:+o.s||0,o:+o.o||0,m,nom:String(o.nom||'Séance').slice(0,120),d:+o.d||Date.now()}};
 const neuf=()=>'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let guide=null; // guide en cours : aucune écriture (voir guide.js)
 function lire(){try{LISTE=(JSON.parse(localStorage.getItem(CLE))||[]).map(sain).filter(Boolean)}catch(x){LISTE=[];try{localStorage.setItem(CLE+'-t','1');localStorage.removeItem(CLE+'-t')}catch(y){stock=false}}}
-function ecrire(){try{localStorage.setItem(CLE,JSON.stringify(LISTE));stock=true}catch(x){stock=false}return stock}
-lire();addEventListener('storage',x=>{if(x.key==CLE){lire();if(e.vue=='seances')rendu()}});
+function ecrire(){if(guide)return stock;try{localStorage.setItem(CLE,JSON.stringify(LISTE));stock=true}catch(x){stock=false}return stock}
+lire();addEventListener('storage',x=>{if(x.key==CLE&&!guide){lire();if(e.vue=='seances')rendu()}});
 
 /* ---------- écrans ---------- */
 let e={vue:'accueil',n:'PS',dom:'maths',sd:0,q:'',f:'ens',impr:false,s:null,msg:''};
@@ -503,7 +541,7 @@ function refait(){const a=document.activeElement,l=[...vue.querySelectorAll('but
 function garde(){const s=e.s;if(!s.id){s.id=neuf();s.nom=titre(s);LISTE.push(s)}s.d=Date.now();ecrire();suis()}
 function change(o){Object.assign(e.s,o);if(e.s.id){e.s.d=Date.now();ecrire()}suis();refait()}
 function prepare(l){impr.className='mes';impr.innerHTML=l.map(([f,n])=>feuille(f,{...e.s,n})).join('');ajuste(impr)}
-const A={avis(v){const [o,...i]=v.split('.');AVIS[i.join('.')]=o;try{localStorage.setItem(CLEA,JSON.stringify(AVIS))}catch(x){}if(e.vue=='atelier'&&o=='ok')refait();else va('#/a-relire')},revoir(){for(const k in AVIS)if(AVIS[k]=='non')delete AVIS[k];try{localStorage.setItem(CLEA,JSON.stringify(AVIS))}catch(x){}rendu()},niv(v){e.n=v;if(e.vue=='atelier'){if(e.f=='trois')e.f='el';change({n:v})}else{suis();refait()}},sd(v){e.sd=+v;suis();refait()},theme(v){change({t:v})},variante(){if(e.f=='ens')e.f='el';change({v:e.s.v+1})},nb(){if(e.f=='ens')e.f='el';change({b:!e.s.b})},
+const A={avis(v){const [o,...i]=v.split('.');AVIS[i.join('.')]=o;try{guide||localStorage.setItem(CLEA,JSON.stringify(AVIS))}catch(x){}if(e.vue=='atelier'&&o=='ok')refait();else va('#/a-relire')},revoir(){for(const k in AVIS)if(AVIS[k]=='non')delete AVIS[k];try{guide||localStorage.setItem(CLEA,JSON.stringify(AVIS))}catch(x){}rendu()},niv(v){e.n=v;if(e.vue=='atelier'){if(e.f=='trois')e.f='el';change({n:v})}else{suis();refait()}},sd(v){e.sd=+v;suis();refait()},theme(v){change({t:v})},variante(){if(e.f=='ens')e.f='el';change({v:e.s.v+1})},nb(){if(e.f=='ens')e.f='el';change({b:!e.s.b})},
 garde(){garde();refait()},menu(){e.impr=!e.impr;refait()},onglet(v){e.f=v;suis();refait()},ouvre(v){e.f='el';e.n=v;change({n:v})},
 impr(v){prepare(v.split(' ').map(x=>x.split('.')));print()},
 dup(v){const s=LISTE.find(x=>x.id==v);LISTE.push({...s,id:neuf(),m:{...s.m},nom:s.nom+' (copie)',d:Date.now()});ecrire();rendu()},
@@ -521,6 +559,113 @@ addEventListener('beforeprint',()=>{if(!impr.innerHTML&&e.s)prepare(e.f=='trois'
 addEventListener('afterprint',()=>{impr.innerHTML='';impr.className=''});
 addEventListener('resize',echelle);addEventListener('hashchange',route);
 route();Promise.all(['Attachee','Titre','Texte'].map(f=>document.fonts.load(`20px ${f}`,'aé'))).then(()=>ajuste(vue));
+
+
+/* ---------- Guide-moi : tutoriel pas à pas et sommaire ---------- */
+// Pendant le guide, tout se passe sur des séances d'exemple : rien n'est écrit dans la mémoire de l'appareil.
+// Étape : c = cible, x = texte, p = prépare l'écran, clic = avance quand on clique la cible (d = bouton cliqué par « Suivant »),
+// libre = la cible reste utilisable sans faire avancer.
+const CLEG='studio-fiches-guide',EXE='exemple-guide';
+let suivi={vu:0,ok:[]};try{const g=JSON.parse(localStorage.getItem(CLEG));if(g&&Array.isArray(g.ok))suivi=g}catch(x){}
+const noteSuivi=()=>{try{localStorage.setItem(CLEG,JSON.stringify(suivi))}catch(x){}};
+const exemple=()=>({...seance({a:'combien',n:'MS',t:'ferme'}),id:EXE,nom:'Séance d’exemple',d:Date.now()});
+const ecran=(v,h)=>()=>{if(e.vue!=v)va(h)};
+const accueil=ecran('accueil','#/'),domaine=ecran('domaine','#/maths/MS/0'),atelier=ecran('atelier','#/fiche/combien/MS/ferme/ens');
+const maFiche=f=>()=>{if(e.vue!='atelier'||e.s.id!=EXE)va(`#/ma/${EXE}/${f||'ens'}`);else if(f&&e.f!=f)A.onglet(f)};
+const menuImpr=o=>()=>{maFiche()();if(e.vue=='atelier'&&e.impr!=o)A.menu()};
+const mesSeances=()=>{if(!LISTE.length)LISTE=[exemple()];if(e.vue!='seances')va('#/mes-seances')};
+const aRelire=f=>()=>{delete AVIS[EXE];f()};
+const lecture=aRelire(()=>{if(e.vue!='atelier'||e.s.a!=EXE)va(`#/fiche/${EXE}/MS/ferme/ens`);else rendu()});
+const CHAP=[
+{t:'Créer ma première fiche',s:'Niveau, domaine, objectif, thème',e:[
+ {c:'.niveaux',x:'Choisis d’abord ton niveau.',p:accueil,clic:1,d:'[aria-pressed=true]'},
+ {c:'.domaines',x:'Choisis un domaine. Par exemple, clique sur « Les maths ».',p:accueil,clic:1,d:'[data-va^="#/maths"]'},
+ {c:'.chips',x:'Chaque domaine a plusieurs parties. Ces boutons passent de l’une à l’autre.',p:domaine,libre:1},
+ {c:'.obj.ok,.obj',x:'Chaque séance suit un objectif du programme. Ouvre celle-ci.',p:domaine,clic:1},
+ {c:'.themes',x:'Choisis un thème : les images de la fiche élève changent.',p:atelier,clic:1,d:'[data-v=mer]'},
+ {c:'[data-a=onglet][data-v=el]',x:'Regarde maintenant la fiche élève.',p:atelier,clic:1},
+ {c:'.reglages>div:nth-of-type(3)',x:'Un autre exercice te plait plus ? Choisis-le dans cette liste.',p:atelier,libre:1}],
+ f:'Ta première fiche est prête. La fiche enseignant et la fiche élève suivent le même objectif.'},
+{t:'Modifier les textes',s:'Titre, consigne et déroulé',e:[
+ {c:'.a4.ens h1',x:'Clique sur le titre et écris le tien. Tous les textes de la fiche se changent de la même façon.',p:maFiche('ens'),libre:1},
+ {c:'.garde',x:'Dès que tu changes un texte, ta séance se range toute seule dans « Mes séances ». Si tu n’as rien changé, ce bouton la garde aussi.',p:maFiche()},
+ {c:'[data-a=onglet][data-v=el]',x:'Passe à la fiche élève.',p:maFiche(),clic:1},
+ {c:'.a4.el .consigne',x:'Tu peux aussi changer la consigne. Garde une phrase courte.',p:maFiche('el'),libre:1}],
+ f:'Tu sais modifier une fiche. Il n’y a jamais besoin d’enregistrer après un changement de texte.'},
+{t:'Imprimer ou enregistrer en PDF',s:'Une fiche, ou plusieurs d’un coup',e:[
+ {c:'[data-a=nb]',x:'Pour économiser l’encre, essaie la fiche à colorier.',p:maFiche(),clic:1},
+ {c:'[data-a=menu]',x:'Clique ici pour imprimer.',p:menuImpr(false),clic:1},
+ {c:'.choix',x:'Choisis ce que tu veux imprimer : une fiche, les deux ensemble, ou les fiches élève de tous les niveaux.',p:menuImpr(true)},
+ {x:'Une fenêtre d’impression s’ouvre ensuite. Choisis ton imprimante. Pour un PDF, choisis « Enregistrer au format PDF » à la place de l’imprimante.',p:maFiche()}],
+ f:'Tes fiches sont prévues pour des feuilles A4.'},
+{t:'Retrouver et dupliquer mes séances',s:'Renommer, copier, supprimer',e:[
+ {c:'nav [data-va="#/mes-seances"]',x:'Toutes tes séances modifiées sont rangées ici.',p:accueil,clic:1},
+ {c:'.seance input',x:'Clique sur le nom pour le changer.',p:mesSeances,libre:1},
+ {c:'.seance [data-a=dup]',x:'Duplique une séance pour en faire une autre version sans perdre la première.',p:mesSeances,clic:1},
+ {c:'.seance [data-a=suppr]',x:'Ce bouton supprime une séance. Il te demande toujours de confirmer.',p:mesSeances},
+ {c:'.seance .ouvre',x:'Ce bouton rouvre la séance pour la reprendre.',p:mesSeances}],
+ f:'Tu retrouves aussi tes trois dernières séances sur la page d’accueil.'},
+{t:'Passer de l’école à la maison',s:'Exporter et importer',e:[
+ {c:'nav [data-va="#/mes-seances"]',x:'Tes séances restent sur cet ordinateur. Pour les emporter, ouvre « Mes séances ».',p:accueil,clic:1},
+ {c:'[data-a=export]',x:'Ce bouton crée un fichier « mes-fiches » avec toutes tes séances. Il arrive dans tes téléchargements.',p:mesSeances},
+ {x:'Copie ce fichier sur une clé USB, ou envoie-le-toi par mail.',p:mesSeances},
+ {c:'.barre label',x:'Sur l’autre ordinateur, clique ici et choisis le fichier. Tes séances s’ajoutent à celles qui y sont déjà.',p:mesSeances}],
+ f:'Pense à exporter de nouveau après tes changements : les deux ordinateurs ne se parlent pas tout seuls.'},
+{t:'Relire les nouvelles séances',s:'Valider ou refuser avant de les utiliser',e:[
+ {c:'#relire',x:()=>(sauve.n?'':'En ce moment, tu n’as rien à relire. On s’entraine avec une séance d’exemple. ')+'Quand de nouvelles séances arrivent, ce bouton jaune apparait. Clique dessus.',p:aRelire(()=>{accueil();rendu()}),clic:1},
+ {c:'.seance .act button',x:'Ouvre la séance pour la lire.',p:aRelire(()=>{if(e.vue!='relire')va('#/a-relire');else rendu()}),clic:1},
+ {c:'.onglets',x:'Regarde la fiche enseignant, puis la fiche élève.',p:lecture,libre:1},
+ {c:'.avis .act',x:'Donne ton avis. Une séance validée rejoint les séances prêtes. Une séance refusée disparait de la liste.',p:lecture,clic:1,d:'.ouvre'}],
+ f:()=>sauve.n?'Tes choix restent sur cet ordinateur. Pour une mise en ligne, dis aussi à Claude les séances que tu gardes.':'S’il n’y a pas de bouton jaune, c’est que tu n’as rien à relire.'}];
+let sauve={n:0};
+const el=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
+const som=el('<dialog class="sommaire" aria-labelledby="som-t"></dialog>'),halo=el('<div class="halo" hidden></div>'),voile=el('<div class="voile" hidden></div>'),bulle=el('<div class="bulle" role="dialog" aria-label="Guide" aria-describedby="bulle-t" hidden></div>');
+document.body.append(som,voile,halo,bulle);
+
+function sommaire(bienvenue){finGuide();const tout=CHAP.every((c,i)=>suivi.ok.includes(i)),k=CHAP.findIndex((c,i)=>!suivi.ok.includes(i));
+ som.innerHTML=`<h2 id="som-t">${bienvenue?'Bienvenue dans ton studio':'Guide-moi'}</h2><p>${bienvenue?'Veux-tu découvrir l’outil pas à pas ? Commence par le premier chapitre, ou choisis dans la liste.':'Choisis ce que tu veux apprendre. On s’entraine sur une séance d’exemple : tes séances ne changent pas.'}</p>
+ <ol>${CHAP.map((c,i)=>{const o=suivi.ok.includes(i);return `<li><button data-g="chap" data-v="${i}"><span class="num ${o?'fait':''}">${o?'<svg viewBox="0 0 24 24"><path d="M5 13l5 5 9-11" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg>':i+1}</span><span><b>${c.t}</b><small>${c.s}</small></span><small class="nb-e">${o?'Suivi':c.e.length+' étapes'}</small></button></li>`}).join('')}</ol>
+ <div class="act"><button data-g="ferme">${bienvenue?'Plus tard':'Fermer'}</button><button class="fort" data-g="chap" data-v="${tout?0:k}">${tout?'Tout revoir':k?'Continuer':'Commencer'}</button></div>`;
+ som.showModal();som.scrollTop=0;som.querySelector('.fort').focus({preventScroll:true});suivi.vu=1;noteSuivi()}
+
+function chapitre(i){som.close();if(!guide){sauve={h:location.hash,n:ACT.filter(attend).length,l:LISTE,e:{n:e.n,q:e.q}};guide={};ACT.unshift({...ACT.find(a=>a.id=='combien'),id:EXE,t:'Séance d’exemple',etat:'relire'})}
+ if(i==5)delete AVIS[EXE];else AVIS[EXE]='non'; // la séance à relire n'apparait qu'au chapitre 6
+ LISTE=[exemple()];e.q='';guide={i,k:0};if(e.vue=='atelier'||i==0||i==3||i==4||i==5){if(e.vue!='accueil'){e.vue='accueil';e.s=null;history.pushState(null,'','#/')}rendu()}
+ etape(0)}
+function finGuide(){if(!guide)return;guide=null;halo.hidden=voile.hidden=bulle.hidden=true;delete AVIS[EXE];ACT.splice(ACT.findIndex(a=>a.id==EXE),1);LISTE=sauve.l;lire();Object.assign(e,sauve.e,{s:null,vue:'accueil'});va(sauve.h||'#/')}
+function etape(k){const c=CHAP[guide.i];guide={i:guide.i,k,s:c.e[k],vide:0};const s=guide.s,n=c.e.length,moi=guide;
+ if(!s&&!suivi.ok.includes(guide.i)){suivi.ok.push(guide.i);noteSuivi()}
+ if(s)s.p();
+ const t=s?s.x:c.f;
+ bulle.innerHTML=`<p class="fil">${s?`${c.t}<span>Étape ${k+1} sur ${n}</span>`:'Chapitre terminé'}</p><div class="jauge"><i style="width:${Math.min(1,(k+(s?1:0))/n)*100}%"></i></div><p id="bulle-t">${typeof t=='function'?t():t}</p>
+ <div class="act">${s?`<button data-g="fin">Quitter</button><span></span>${k?'<button data-g="avant">Retour</button>':''}<button class="fort" data-g="apres">Suivant</button>`:`<button data-g="fin">Quitter</button><span></span><button data-g="som">Sommaire</button>${CHAP[guide.i+1]?'<button class="fort" data-g="chap" data-v="'+(guide.i+1)+'">Chapitre suivant</button>':''}`}</div>`;
+ bulle.hidden=false;bulle.querySelector('.act .fort,.act [data-g=som]').focus({preventScroll:true});
+ // les écrans changent juste après (hashchange) : on attend avant d'amener la cible à l'écran
+ setTimeout(()=>{if(guide!=moi)return;const b=cible();if(b){const r=b.getBoundingClientRect(),h=innerHeight,serre=innerWidth<700;b.style.scrollMargin="16px";if(r.top<8||r.bottom>h-(serre?bulle.offsetHeight+30:8))b.scrollIntoView({block:serre||r.height>h*.6?'start':'center',inline:'nearest'})}},90);
+ suivre(moi)}
+const cible=()=>guide?.s?.c?document.querySelector(guide.s.c):null;
+function suivre(moi){if(guide!=moi)return;const b=cible(),W=innerWidth,H=innerHeight,w=bulle.offsetWidth,h=bulle.offsetHeight,m=14;let x=(W-w)/2,y=(H-h)/2;
+ halo.hidden=!b;voile.hidden=!!b;
+ if(b){moi.vide=0;const r=b.getBoundingClientRect(),q=8;Object.assign(halo.style,{left:r.left-q+'px',top:r.top-q+'px',width:r.width+2*q+'px',height:r.height+2*q+'px'});
+  const cy=Math.max(m,Math.min(H-h-m,r.top+Math.min(r.height,H)/2-h/2)),cx=Math.max(m,Math.min(W-w-m,r.left+r.width/2-w/2));
+  if(H-r.bottom>h+2*m+q&&r.bottom>0){x=cx;y=r.bottom+m+q}else if(r.top>h+2*m+q&&r.top<H){x=cx;y=r.top-h-m-q}
+  else if(W-r.right>w+2*m+q){x=r.right+m+q;y=cy}else if(r.left>w+2*m+q){x=r.left-w-m-q;y=cy}else{x=(W-w)/2;y=H-h-m}}
+ else if(moi.s?.c&&++moi.vide==40)moi.s.p();
+ bulle.style.left=x+'px';bulle.style.top=y+'px';requestAnimationFrame(()=>suivre(moi))}
+
+document.getElementById('guide').onclick=()=>sommaire();
+const GA={chap:v=>chapitre(+v),som:()=>sommaire(),ferme:()=>som.close(),fin:finGuide,avant:()=>etape(guide.k-1),
+ apres(){const s=guide.s,b=cible();if(s.clic&&b)(s.d&&b.querySelector(s.d)||b).click();else etape(guide.k+1)}};
+[som,bulle].forEach(z=>z.addEventListener('click',x=>{const b=x.target.closest('[data-g]');if(b){x.stopPropagation();GA[b.dataset.g](b.dataset.v)}else if(x.target==som)som.close()}));
+// Pendant une étape, seule la partie éclairée répond.
+const permis=t=>!guide||som.open||bulle.contains(t)||(guide.s&&(guide.s.clic||guide.s.libre)&&cible()?.contains(t));
+const bloque=x=>{x.preventDefault();x.stopPropagation()};
+document.addEventListener('click',x=>{if(!permis(x.target))return bloque(x);
+ if(guide?.s?.clic&&!bulle.contains(x.target)){const b=x.target.closest('button'),moi=guide;if(b&&!b.disabled)setTimeout(()=>{if(guide==moi)etape(moi.k+1)},60)}},true);
+document.addEventListener('mousedown',x=>{if(!permis(x.target)&&x.target.closest('button,a,input,select,label,[contenteditable]'))x.preventDefault()},true);
+document.addEventListener('beforeinput',x=>{if(!permis(x.target))bloque(x)},true);
+document.addEventListener('keydown',x=>{if(!guide||som.open)return;if(x.key=='Escape')finGuide();else if(!permis(x.target)&&x.target.matches('select,input'))x.key!='Tab'&&bloque(x)},true);
+if(!suivi.vu&&e.vue=='accueil')sommaire(true);
 </script>
 </body>
 </html>
